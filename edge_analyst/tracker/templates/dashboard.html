@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edge Analytics Dashboard</title>
+</head>
+<body>
+    <h1>Edge Analytics Dashboard</h1>
+
+    <h2>Total Pageviews: {{ total_pageviews }}</h2>
+
+    <h3>Pageviews per URL</h3>
+    <ul>
+        {% for item in pageviews_per_url %}
+            <li>{{ item.path }} — {{ item.count }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Recent Events</h3>
+    <ul>
+        {% for event in recent_events %}
+            <li>
+                {{ event.timestamp }} —
+                {{ event.event_name }} —
+                {{ event.payload_json }}
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
